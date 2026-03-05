@@ -179,11 +179,7 @@
 				"ext.wikisource.OCR/ExtractTextWidget.js",
 				"ext.wikisource.OCR/OnboardingPopup.js",
 				"ext.wikisource.OCR/LoadingWidget.js",
-				"ext.wikisource.OCR/UndoWidget.js",
-				{
-					"name": "ext.wikisource.OCR/Langs.json",
-					"callback": "MediaWiki\\Extension\\Wikisource\\HookHandler\\EditPageShowEditFormInitialHandler::getLangs"
-				}
+				"ext.wikisource.OCR/UndoWidget.js"
 			],
 			"skipStructureTest": true,
 			"messages": [
@@ -207,7 +203,9 @@
 				"wikisource-ocr-onboarding-text",
 				"wikisource-ocr-onboarding-button",
 				"wikisource-ocr-language-dropdown-label",
-				"wikisource-ocr-model-dropdown-label"
+				"wikisource-ocr-model-dropdown-label",
+				"wikisource-ocr-loading-models",
+				"wikisource-ocr-load-languages-error"
 			]
 		}
 	},
@@ -229,10 +227,6 @@
 		},
 		"WikisourceEnableBulkOcr": {
 			"value": false
-		},
-		"WikisourceHttpProxy": {
-			"value": false,
-			"description": "HTTP proxy URL to use for requests to external APIs."
 		},
 		"WikisourceTranskribusModels": {
 			"value": {

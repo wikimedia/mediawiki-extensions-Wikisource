@@ -48,6 +48,12 @@ function ExtractTextWidget( ocrTool, $textbox ) {
 		this.radioSelect.setDisabled( true );
 		this.ocrTool.saveConfig();
 	} } );
+	// Load models' config from the remote API when the popup is opened.
+	this.configButton.popup.connect( this, { toggle: ( visible ) => {
+		if ( visible ) {
+			this.updateMoreOptionsFields();
+		}
+	} } );
 
 	var config = {
 		classes: [ 'ext-wikisource-ExtractTextWidget' ],
@@ -66,18 +72,20 @@ function ExtractTextWidget( ocrTool, $textbox ) {
 		[ this.ocrTool.events.textExtracted ]: [ 'setDisabled', false ],
 		[ this.ocrTool.events.textExtractEnd ]: [ 'setDisabled', false ]
 	} );
-	// Handle the returned text and language updates.
+	// Handle the returned text.
 	this.ocrTool.connect( this, {
 		[ this.ocrTool.events.textExtracted ]: 'processOcrResult',
-		[ this.ocrTool.events.error ]: 'processOcrResult',
-		[ this.ocrTool.events.languageLoaded ]: 'updateMoreOptionsFields'
+		[ this.ocrTool.events.error ]: 'processOcrResult'
 	} );
+
+	OO.ui.mixin.PendingElement.call( this );
 
 	this.onboardingPopup = new OnboardingPopup( this.ocrTool );
 	this.$element.append( this.onboardingPopup.$element );
 }
 
 OO.inheritClass( ExtractTextWidget, OO.ui.ButtonGroupWidget );
+OO.mixinClass( ExtractTextWidget, OO.ui.mixin.PendingElement );
 
 ExtractTextWidget.prototype.getConfigContent = function () {
 	let ocrOptions = [
@@ -136,7 +144,6 @@ ExtractTextWidget.prototype.getConfigContent = function () {
 		classes: [ 'ext-wikisource-ocr-advanced-link' ],
 		target: '_base'
 	} );
-	this.updateMoreOptionsFields();
 	var content = new OO.ui.PanelLayout( {
 		padded: false,
 		expanded: false,
@@ -302,38 +309,66 @@ ExtractTextWidget.prototype.updateOcrTool = function ( item ) {
 };
 
 ExtractTextWidget.prototype.updateMoreOptionsFields = function () {
+	let self = this;
 	let engine = this.ocrTool.getEngine();
 	this.moreOptionsFieldset.clearItems();
-	let options = this.getLanguages( engine );
-	let fieldLabel = this.setLanguageDropdownLabel( engine );
-	let selectedLanguages = this.sortSelectedLangs( engine );
 
-	if ( engine !== 'transkribus' ) {
-		this.languageDropdown = new OO.ui.MenuTagMultiselectWidget( {
-			options: options
-		} );
-		this.languageDropdown.connect( this, {
-			change: 'setLanguages'
-		} );
-		this.languageDropdown.setValue( selectedLanguages );
-	} else {
-		this.languageDropdown = new OO.ui.DropdownInputWidget( {
-			options: options
-		} );
-		this.languageDropdown.connect( this, {
-			change: 'setModel'
-		} );
-		if ( selectedLanguages[ 0 ] !== undefined ) {
-			let value = selectedLanguages[ 0 ].data;
-			this.languageDropdown.setValue( value );
+	// Show loading message while fetching model config
+	let loadingLabel = new OO.ui.LabelWidget( {
+		label: mw.msg( 'wikisource-ocr-loading-models' )
+	} );
+	this.moreOptionsFieldset.addItems( [
+		new OO.ui.FieldLayout( loadingLabel, { label: '', align: 'inline' } )
+	] );
+	this.setPendingElement( this.moreOptionsFieldset.$element );
+	this.pushPending();
+
+	// Fetch model config (returns cached data if already loaded)
+	this.ocrTool.fetchModelConfig().then( function () {
+		self.popPending();
+		self.moreOptionsFieldset.clearItems();
+		let options = self.getLanguages( engine );
+		let fieldLabel = self.setLanguageDropdownLabel( engine );
+		let selectedLanguages = self.sortSelectedLangs( engine );
+
+		if ( engine !== 'transkribus' ) {
+			self.languageDropdown = new OO.ui.MenuTagMultiselectWidget( {
+				options: options
+			} );
+			self.languageDropdown.connect( self, {
+				change: 'setLanguages'
+			} );
+			self.languageDropdown.setValue( selectedLanguages );
+		} else {
+			self.languageDropdown = new OO.ui.DropdownInputWidget( {
+				options: options
+			} );
+			self.languageDropdown.connect( self, {
+				change: 'setModel'
+			} );
+			if ( selectedLanguages[ 0 ] !== undefined ) {
+				let value = selectedLanguages[ 0 ].data;
+				self.languageDropdown.setValue( value );
+			}
 		}
-	}
 
-	let dropdowns = [
-		new OO.ui.FieldLayout( this.languageDropdown, { label: fieldLabel, align: 'inline' } )
-	];
+		let dropdowns = [
+			new OO.ui.FieldLayout( self.languageDropdown, { label: fieldLabel, align: 'inline' } )
+		];
 
-	this.moreOptionsFieldset.addItems( dropdowns );
+		self.moreOptionsFieldset.addItems( dropdowns );
+	}, function () {
+		self.popPending();
+		self.moreOptionsFieldset.clearItems();
+		let errorMessage = new OO.ui.MessageWidget( {
+			type: 'error',
+			inline: true,
+			label: mw.msg( 'wikisource-ocr-load-languages-error' )
+		} );
+		self.moreOptionsFieldset.addItems( [
+			new OO.ui.FieldLayout( errorMessage, { align: 'top' } )
+		] );
+	} );
 };
 
 ExtractTextWidget.prototype.setLanguageDropdownLabel = function ( engine ) {
@@ -346,7 +381,10 @@ ExtractTextWidget.prototype.setLanguageDropdownLabel = function ( engine ) {
 
 ExtractTextWidget.prototype.getLanguages = function ( engine ) {
 	let items = [];
-	let engineLanguages = this.ocrTool.allLangs[ engine ];
+	let engineLanguages = this.ocrTool.allLangs && this.ocrTool.allLangs[ engine ];
+	if ( !engineLanguages ) {
+		return items;
+	}
 	for ( let key in engineLanguages ) {
 		let data = engineLanguages[ key ];
 		items.push( {
@@ -360,7 +398,10 @@ ExtractTextWidget.prototype.getLanguages = function ( engine ) {
 ExtractTextWidget.prototype.sortSelectedLangs = function ( engine ) {
 	let selectedLangs = this.ocrTool.getLangs();
 	let langs = [];
-	let engineLanguages = this.ocrTool.allLangs[ engine ];
+	let engineLanguages = this.ocrTool.allLangs && this.ocrTool.allLangs[ engine ];
+	if ( !engineLanguages ) {
+		return langs;
+	}
 	for ( let langIndex in selectedLangs ) {
 		for ( let key in engineLanguages ) {
 			if ( key === selectedLangs[ langIndex ] ) {

@@ -40,6 +40,8 @@
 	"wikisource-ocr-onboarding-button": "Okay, got it",
 	"wikisource-ocr-language-dropdown-label": "Languages (optional):",
 	"wikisource-ocr-model-dropdown-label": "Text recognition model",
+	"wikisource-ocr-loading-models": "Loading model info…",
+	"wikisource-ocr-load-languages-error": "Could not load available languages from the OCR tool. Please try again later.",
 	"wikisource-bulkocr-button": "Bulk OCR",
 	"wikisource-bulkocr-active-development-warning": "This feature is under active development and needs to be used with extreme caution.",
 	"wikisource-bulkocr-success-message": "Bulk OCR executed successfully. Page statuses updated to not Proofread.",

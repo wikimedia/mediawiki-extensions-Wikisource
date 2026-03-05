@@ -1,5 +1,4 @@
 var mwLocalStorage = require( 'mediawiki.storage' ).local;
-var Langs = require( './Langs.json' );
 
 /**
  * This is the central model for the OCR process.
@@ -19,7 +18,6 @@ function OcrTool( toolUrl, backupPageImageURL ) {
 		textExtracted: 'textExtracted',
 		textExtractEnd: 'textExtractEnd',
 		undoing: 'undoing',
-		languageLoaded: 'languageLoaded',
 		error: 'error'
 	};
 
@@ -39,8 +37,10 @@ function OcrTool( toolUrl, backupPageImageURL ) {
 	this.oldText = null;
 	// Selected languages/models for engine
 	this.langs = [];
-	// Available languages/models for engines
-	this.allLangs = Langs;
+	// Available languages/models for engines (fetched lazily from models.json)
+	this.allLangs = null;
+	// Promise for the models.json fetch (to avoid duplicate requests)
+	this.modelConfigPromise = null;
 
 	this.loadConfig();
 }
@@ -86,7 +86,42 @@ OcrTool.prototype.loadConfig = function () {
 		config.langs = this.langs;
 	}
 	this.langs = config.langs;
-	this.emit( this.events.languageLoaded, this.engine );
+};
+
+/**
+ * Fetch the models.json configuration from the OCR tool.
+ * Returns a promise that resolves to the language/model data.
+ * The result is cached after the first successful fetch.
+ *
+ * @return {jQuery.Promise} Promise resolving to the models data object
+ */
+OcrTool.prototype.fetchModelConfig = function () {
+	var self = this;
+
+	// Return cached data if already fetched
+	if ( this.allLangs !== null ) {
+		return $.Deferred().resolve( this.allLangs ).promise();
+	}
+
+	// Return existing promise if fetch is in progress
+	if ( this.modelConfigPromise !== null ) {
+		return this.modelConfigPromise;
+	}
+
+	// Fetch models from the OCR tool API (with CORS headers)
+	this.modelConfigPromise = $.ajax( {
+		url: this.toolUrl + '/api/models',
+		dataType: 'json'
+	} ).then( function ( data ) {
+		self.allLangs = data;
+		return data;
+	} ).catch( function () {
+		// Reset promise so a retry can be attempted on next popup open
+		self.modelConfigPromise = null;
+		return $.Deferred().reject().promise();
+	} );
+
+	return this.modelConfigPromise;
 };
 
 /**

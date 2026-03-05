@@ -6,12 +6,8 @@ use MediaWiki\Config\Config;
 use MediaWiki\Config\ConfigException;
 use MediaWiki\EditPage\EditPage;
 use MediaWiki\Hook\EditPage__showEditForm_initialHook;
-use MediaWiki\Logger\LoggerFactory;
-use MediaWiki\MediaWikiServices;
 use MediaWiki\Output\OutputPage;
-use MediaWiki\ResourceLoader\Context;
 use MediaWiki\User\Options\UserOptionsLookup;
-use Wikimedia\ObjectCache\WANObjectCache;
 
 class EditPageShowEditFormInitialHandler implements EditPage__showEditForm_initialHook {
 
@@ -61,75 +57,5 @@ class EditPageShowEditFormInitialHandler implements EditPage__showEditForm_initi
 			'WikisourceOcrUrl' => $this->toolUrl,
 			'WikisourceTranskribusModels' => $this->WikisourceTranskribusModels,
 		] );
-	}
-
-	/**
-	 * Get all languages/models.
-	 * @param Context $context
-	 * @param Config $config
-	 * @return array
-	 */
-	public static function getLangs( Context $context, Config $config ) {
-		return [
-			'google' => self::getLangsForEngine( 'google', $config ),
-			'tesseract' => self::getLangsForEngine( 'tesseract', $config ),
-			'transkribus' => self::getLangsForEngine( 'transkribus', $config ),
-		];
-	}
-
-	/**
-	 * Get available languages/models for a selected engine.
-	 * @param string $engine
-	 * @param Config $config
-	 * @return array
-	 */
-	protected static function getLangsForEngine( $engine, $config ) {
-		if ( defined( 'MW_PHPUNIT_TEST' ) ) {
-			return [];
-		}
-		$cache = MediaWikiServices::getInstance()->getMainWANObjectCache();
-		$toolUrl = rtrim( $config->get( 'WikisourceOcrUrl' ), '/' );
-		$url = $toolUrl . '/api/available_langs?engine=' . $engine;
-		$proxy = $config->get( 'WikisourceHttpProxy' );
-		$fname = __METHOD__;
-		$callback = static function ( $oldValue, &$ttl ) use ( $url, $proxy, $engine, $fname ) {
-			$http = MediaWikiServices::getInstance()->getHttpRequestFactory();
-			$logger = LoggerFactory::getInstance( 'Wikisource' );
-
-			$logger->debug( 'Language list not cached for {engine}, fetching now', [ 'engine' => $engine ] );
-			$options = [
-				// T442064: Low timeouts. Generally responds < 200ms.
-				'connectTimeout' => 0.5,
-				'timeout' => 1,
-			];
-			if ( $proxy ) {
-				$options[ 'proxy' ] = $proxy;
-			}
-			$startTime = microtime( true );
-			$response = $http->get( $url, $options, $fname );
-			$logger->info(
-				'OCR tool responded with {response_size} bytes after {response_time}ms',
-				[
-					'response_size' => strlen( (string)$response ),
-					'response_time' => ( microtime( true ) - $startTime ) * 1000,
-				]
-			);
-			if ( $response === null ) {
-				// T442064: Cache absence
-				$ttl = WANObjectCache::TTL_HOUR;
-				$logger->warning( 'OCR empty response from tool', [ 'url' => $url ] );
-				return [];
-			}
-			$contents = json_decode( $response );
-			return $contents->available_langs ?? [];
-		};
-		return $cache->buildGetWithSetCallback()
-			->globalKey( 'wikisource-ocr-langs', $engine )
-			->keepForADay()
-			// T442064: Avoid stampedes
-			->allowStale( WANObjectCache::TTL_WEEK )
-			->busyValue( [] )
-			->callback( $callback )
-			->fetch();
 	}
 }
