@@ -16,5 +16,8 @@ class GetPreferencesHandler implements GetPreferencesHook {
 		$preferences['wikisource-ocr'] = [
 			'type' => 'api'
 		];
+		$preferences['wikisource-bulkocr'] = [
+			'type' => 'api'
+		];
 	}
 }

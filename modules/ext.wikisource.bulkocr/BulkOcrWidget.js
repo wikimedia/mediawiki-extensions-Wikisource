@@ -8,6 +8,17 @@
  */
 const IMAGE_FETCH_BATCH_SIZE = 10;
 
+/**
+ * Preference key used to remember the chosen engine and languages between runs.
+ *
+ * Bulk OCR keeps its own key rather than sharing the single-page OCR's
+ * wikisource-ocr preference, so that changing settings here does not change
+ * the editing tool's settings. See T394130.
+ *
+ * @type {string}
+ */
+const PREF_KEY = 'wikisource-bulkocr';
+
 class BulkOcrWidget {
 	constructor( pagelistContainer ) {
 		// Create the Bulk OCR button, Warning message, and UI Container
@@ -38,8 +49,7 @@ class BulkOcrWidget {
 
 		// Initialize state variables
 		this.ocrDictionary = {}; // Maps page titles to OCR text
-		this.selectedEngine = 'google'; // Default OCR engine
-		this.selectedLanguageKey = 'eng'; // Default language
+		this.loadConfig();
 		this.mwApi = new mw.Api();
 
 		// Create shared notification element
@@ -48,6 +58,32 @@ class BulkOcrWidget {
 
 		// Set up event emitter
 		this.$events = $( {} );
+	}
+
+	/**
+	 * Load the saved engine and languages, falling back to defaults.
+	 */
+	loadConfig() {
+		let config = {};
+		try {
+			config = JSON.parse( mw.user.options.get( PREF_KEY ) ) || {};
+		} catch ( e ) {
+			config = {};
+		}
+		this.selectedEngine = config.engine || 'google';
+		this.selectedLangs = config.langs || [ 'eng' ];
+	}
+
+	/**
+	 * Save the chosen engine and languages so they are used again next time.
+	 */
+	saveConfig() {
+		const stringifiedConfig = JSON.stringify( {
+			engine: this.selectedEngine,
+			langs: this.selectedLangs
+		} );
+		mw.user.options.set( PREF_KEY, stringifiedConfig );
+		this.mwApi.saveOption( PREF_KEY, stringifiedConfig );
 	}
 
 	/**
@@ -72,9 +108,8 @@ class BulkOcrWidget {
 		this.$events.off( 'ocr-pages-found ocr-images-loaded ocr-complete update-pages-complete' );
 
 		// Handle when untranscribed pages are found
-		// Open the dialog immediately with a progress bar show working is happening
 		this.$events.on( 'ocr-pages-found', ( e, indexTitle, titlesArray ) => {
-			this.openFeedbackDialog( titlesArray.length );
+			this.feedbackDialog.startProcessing( titlesArray.length );
 			this.getImagesForPages( titlesArray );
 		} );
 
@@ -109,26 +144,9 @@ class BulkOcrWidget {
 			} );
 
 		} );
-
-		// Start the process
-		this.getUnTranscribedPagesInIndex( title )
-			.then( ( titlesArray ) => {
-				if ( titlesArray.length === 0 ) {
-					// Close shared notification element when no pages are found
-					this.progressNotificationElement.textContent = mw.msg( 'wikisource-bulkocr-in-progress' );
-					mw.notify( $( this.progressNotificationElement ), {
-						autoHide: true,
-						type: 'info',
-						tag: 'bulk-ocr-progress'
-					} );
-					mw.notify( mw.msg( 'wikisource-bulkocr-no-pages-found' ), { type: 'error' } );
-					return;
-				}
-				this.$events.trigger( 'ocr-pages-found', [ title, titlesArray ] );
-			} )
-			.catch( ( error ) => {
-				console.error( 'Error in bulk OCR process:', error );
-			} );
+		// Open the dialog on the engine selection panel. The pages are only
+		// looked up once the user has chosen an engine and clicked Proceed.
+		this.openFeedbackDialog( title );
 	}
 
 	/**
@@ -199,7 +217,7 @@ class BulkOcrWidget {
 				fetchBatch( startIndex + IMAGE_FETCH_BATCH_SIZE );
 			} ).fail( ( xhr, status, error ) => {
 				// Stop if a request fails to avoid missing pages.
-				console.error( 'Image data fetch failed:', error );
+				mw.log.error( 'Image data fetch failed:', error );
 				if ( this.feedbackDialog ) {
 					this.feedbackDialog.showError( mw.msg( 'wikisource-bulkocr-fetch-images-failed' ) );
 				} else {
@@ -226,7 +244,10 @@ class BulkOcrWidget {
 			mw.config.get( 'wgServer' ) + thumbnail :
 			thumbnail;
 
-		const ocrApiUrl = `${ toolUrl }/api?engine=${ this.selectedEngine }&image=${ encodeURIComponent( imageUrl ) }&langs%5B%5D=${ this.selectedLanguageKey }`;
+		const langParams = this.selectedLangs
+			.map( ( lang ) => `&langs%5B%5D=${ encodeURIComponent( lang ) }` )
+			.join( '' );
+		const ocrApiUrl = `${ toolUrl }/api?engine=${ this.selectedEngine }&image=${ encodeURIComponent( imageUrl ) }${ langParams }`;
 
 		$.ajax( {
 			url: ocrApiUrl,
@@ -240,7 +261,7 @@ class BulkOcrWidget {
 			},
 			error: ( xhr, status, error ) => {
 				mw.notify( `Failed to process OCR for ${ pageTitle }`, { type: 'error' } );
-				console.error( `OCR failed for ${ pageTitle }:`, error );
+				mw.log.error( `OCR failed for ${ pageTitle }:`, error );
 				deferred.reject( error );
 			}
 		} );
@@ -268,24 +289,26 @@ class BulkOcrWidget {
 				return;
 			}
 
-			const batchPromises = batch.map( ( [ pageTitle, thumbnail ] ) => this.processOcrForPage( pageTitle, thumbnail )
-				.then( ( ocrText ) => {
-					processedCount++;
-					// Update the dialog's progress label so it counts up.
-					if ( this.feedbackDialog ) {
-						// Count up the dialog's progress label.
-						this.feedbackDialog.updateProgress( processedCount, totalPages );
-						// Stream this page into the dialog as soon as its OCR is ready.
-						if ( ocrText ) {
-							this.feedbackDialog.addPage( pageTitle, ocrText, thumbnail );
+			const batchPromises = batch.map(
+				( [ pageTitle, thumbnail ] ) => this.processOcrForPage( pageTitle, thumbnail )
+					.then( ( ocrText ) => {
+						processedCount++;
+						// Update the dialog's progress label so it counts up.
+						if ( this.feedbackDialog ) {
+							// Count up the dialog's progress label.
+							this.feedbackDialog.updateProgress( processedCount, totalPages );
+							// Stream this page into the dialog as soon as its OCR is ready.
+							if ( ocrText ) {
+								this.feedbackDialog.addPage( pageTitle, ocrText, thumbnail );
+							}
 						}
-					}
 
-					if ( ocrText ) {
-						this.ocrDictionary[ pageTitle ] = ocrText;
-					}
-					return ocrText;
-				} ) );
+						if ( ocrText ) {
+							this.ocrDictionary[ pageTitle ] = ocrText;
+						}
+						return ocrText;
+					} )
+			);
 
 			$.when.apply( $, batchPromises )
 				.always( () => {
@@ -303,20 +326,46 @@ class BulkOcrWidget {
 	}
 
 	/**
-	 * Open the feedback dialog early before OCR results are ready so the
-	 * user sees a progress bar while processing runs. See T433174.
+	 * Open the dialog on the engine selection panel. Choosing an engine and
+	 * clicking Proceed starts the page lookup and OCR. See T394130, T433174.
 	 *
-	 *  @param {number} totalPages Total number of pages that will be processed
+	 * @param {string} indexTitle Title of the Index page being processed
 	 */
-	openFeedbackDialog( totalPages ) {
+	openFeedbackDialog( indexTitle ) {
 		const BulkOcrFeedbackDialog = require( './BulkOcrFeedbackDialog.js' );
 		this.feedbackDialog = new BulkOcrFeedbackDialog( {
-			totalPages: totalPages,
+			engine: this.selectedEngine,
+			selectedModels: this.selectedLangs,
+			onProceed: ( engine, langs ) => this.onProceed( indexTitle, engine, langs ),
 			onApprove: () => this.saveOcrResults()
 		} );
 
 		OO.ui.getWindowManager().addWindows( [ this.feedbackDialog ] );
 		OO.ui.getWindowManager().openWindow( this.feedbackDialog );
+	}
+
+	/**
+	 * Start the OCR run with the engine and languages the user chose.
+	 *
+	 * The choice is saved so it is used again the next time Bulk OCR runs.
+	 *
+	 * @param {string} indexTitle Title of the Index page being processed
+	 * @param {string} engine Chosen OCR engine
+	 * @param {string[]} langs Chosen languages, or the single Transkribus model
+	 */
+	onProceed( indexTitle, engine, langs ) {
+		this.selectedEngine = engine;
+		this.selectedLangs = langs;
+		this.saveConfig();
+
+		this.getUnTranscribedPagesInIndex( indexTitle )
+			.then( ( titlesArray ) => {
+				if ( titlesArray.length === 0 ) {
+					this.feedbackDialog.showError( mw.msg( 'wikisource-bulkocr-no-pages-found' ) );
+					return;
+				}
+				this.$events.trigger( 'ocr-pages-found', [ indexTitle, titlesArray ] );
+			} );
 	}
 
 	/**

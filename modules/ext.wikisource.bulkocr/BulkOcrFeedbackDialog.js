@@ -1,21 +1,27 @@
+const BulkOcrFeedbackPageLayout = require( './BulkOcrFeedbackPageLayout.js' );
+const BulkOcrEngineSelectPanel = require( './BulkOcrEngineSelectPanel.js' );
+
 /**
- * Dialog window that opens after Bulk OCR processing completes.
+ * Dialog window for the Bulk OCR process.
  *
- * Presents the OCR results to the user with the page image and the
- * transcribed text side by side so the user can confirm the quality
- * before the text is written to the wiki. Approve saves all pages,
- * Cancel discards everything.
+ * The dialog opens on an engine selection panel where the user chooses the
+ * OCR engine and languages. Clicking Proceed switches it to the review panel,
+ * which shows each page image and transcribed text side by side so the user
+ * can confirm the quality before the text is written to the wiki. Approve
+ * saves all pages, Cancel discards everything.
  *
- * See T394131 for design context.
+ * See T394131 and T394130 for design context.
  *
  * @param {Object} config
  * @param {Object} config.ocrDictionary Map of page titles to OCR text
  * @param {Object} config.pageImageMap Map of page titles to image URLs
+ * @param {string} config.engine Engine selected when the dialog opens
+ * @param {string[]} config.selectedModels Models selected when the dialog opens
+ * @param {Function} config.onProceed Called with the chosen engine and languages
  * @param {Function} config.onApprove Called when the user clicks Approve
  * @class
  * @constructor
  */
-const BulkOcrFeedbackPageLayout = require( './BulkOcrFeedbackPageLayout.js' );
 
 function BulkOcrFeedbackDialog( config ) {
 	BulkOcrFeedbackDialog.super.call( this, config );
@@ -23,23 +29,38 @@ function BulkOcrFeedbackDialog( config ) {
 	this.pageImageMap = config.pageImageMap || {};
 	this.totalPages = config.totalPages || 0;
 	this.onApprove = config.onApprove;
+	this.onProceed = config.onProceed;
+	this.engine = config.engine;
+	this.selectedModels = config.selectedModels || [];
 }
 OO.inheritClass( BulkOcrFeedbackDialog, OO.ui.ProcessDialog );
 BulkOcrFeedbackDialog.static.name = 'BulkOcrFeedbackDialog';
-BulkOcrFeedbackDialog.static.size = 'full';
+BulkOcrFeedbackDialog.static.size = 'medium';
 BulkOcrFeedbackDialog.static.title = OO.ui.deferMsg( 'wikisource-bulkocr-feedback-title' );
 BulkOcrFeedbackDialog.static.actions = [
 	{
 		flags: [ 'primary', 'progressive' ],
+		label: OO.ui.deferMsg( 'wikisource-bulkocr-proceed' ),
+		action: 'proceed',
+		modes: 'select'
+	},
+	{
+		flags: [ 'primary', 'progressive' ],
 		label: OO.ui.deferMsg( 'wikisource-bulkocr-feedback-approve' ),
-		action: 'approve'
+		action: 'approve',
+		modes: 'review'
 	},
 	{
 		flags: 'safe',
 		label: OO.ui.deferMsg( 'wikisource-bulkocr-feedback-cancel' ),
-		action: 'cancel'
+		action: 'cancel',
+		modes: [ 'select', 'review' ]
 	}
 ];
+
+BulkOcrFeedbackDialog.prototype.getBodyHeight = function () {
+	return 500;
+};
 
 // dialog body bookletlayout with one BulkOcrFeedbackPageLayout per OCR page.
 BulkOcrFeedbackDialog.prototype.initialize = function () {
@@ -84,10 +105,23 @@ BulkOcrFeedbackDialog.prototype.initialize = function () {
 			this.booklet.$element
 		);
 
-	this.$body.append( this.$container );
-	// Show the pending state immediately so the work is happening
-	// while OCR runs. Stopped in finishProcessing.
-	this.pushPending();
+	// The review panel wraps the existing container so it can be swapped with
+	// the engine selection panel in the stack.
+	this.reviewPanel = new OO.ui.PanelLayout( { expanded: true, padded: false } );
+	this.reviewPanel.$element.append( this.$container );
+
+	this.selectPanel = new BulkOcrEngineSelectPanel( {
+		engine: this.engine,
+		selectedModels: this.selectedModels
+	} );
+	this.selectPanel.connect( this, { selectionChange: 'updateProceedAbility' } );
+
+	this.stack = new OO.ui.StackLayout( {
+		items: [ this.selectPanel, this.reviewPanel ]
+	} );
+	this.stack.setItem( this.selectPanel );
+
+	this.$body.append( this.stack.$element );
 
 };
 /**
@@ -98,9 +132,32 @@ BulkOcrFeedbackDialog.prototype.initialize = function () {
 BulkOcrFeedbackDialog.prototype.getSetupProcess = function ( data ) {
 	return BulkOcrFeedbackDialog.super.prototype.getSetupProcess.call( this, data )
 		.next( () => {
-			const hasResults = Object.keys( this.ocrDictionary ).length > 0;
-			this.actions.setAbilities( { approve: hasResults } );
+			this.actions.setMode( 'select' );
+			this.actions.setAbilities( { approve: false } );
+			this.updateProceedAbility();
 		} );
+};
+/**
+ * Enable Proceed only when the chosen engine has a usable selection.
+ */
+BulkOcrFeedbackDialog.prototype.updateProceedAbility = function () {
+	this.actions.setAbilities( { proceed: this.selectPanel.isSelectionValid() } );
+};
+/**
+ * Switch from engine selection to the processing and review view.
+ *
+ * @param {number} totalPages Number of pages that will be processed
+ */
+BulkOcrFeedbackDialog.prototype.startProcessing = function ( totalPages ) {
+	this.totalPages = totalPages;
+	this.updateProgress( 0, totalPages );
+	// The review view needs the full window for the page images and text.
+	this.setSize( 'full' );
+	this.stack.setItem( this.reviewPanel );
+	this.actions.setMode( 'review' );
+	this.actions.setAbilities( { approve: false } );
+	// Show the pending state while OCR runs. Stopped in finishProcessing.
+	this.pushPending();
 };
 
 /**
@@ -210,6 +267,17 @@ BulkOcrFeedbackDialog.prototype.showError = function ( message ) {
  * @inheritdoc
  */
 BulkOcrFeedbackDialog.prototype.getActionProcess = function ( action ) {
+	if ( action === 'proceed' ) {
+		return new OO.ui.Process( () => {
+			if ( typeof this.onProceed === 'function' ) {
+				this.onProceed(
+					this.selectPanel.getEngine(),
+					this.selectPanel.getSelectedModels()
+				);
+			}
+		} );
+	}
+
 	if ( action === 'approve' ) {
 		return new OO.ui.Process( () => {
 			if ( typeof this.onApprove !== 'function' ) {

@@ -50,7 +50,7 @@ class BeforePageDisplayHandler implements BeforePageDisplayHook {
 				$title->inNamespace( ProofreadPageInit::getNamespaceId( 'index' ) )
 			) {
 				$out->getCSP()->addDefaultSrc( $ocrUrl );
-				$out->addJsConfigVars( 'WikisourceOcrUrl', rtrim( $ocrUrl, '/' ) );
+				$out->addJsConfigVars( [ 'WikisourceOcrUrl' => rtrim( $ocrUrl, '/' ) ] );
 				$out->addModules( [ 'ext.wikisource.bulkocr' ] );
 			}
 		}

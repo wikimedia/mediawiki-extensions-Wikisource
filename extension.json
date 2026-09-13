@@ -111,7 +111,8 @@
 				"ext.wikisource.bulkocr/ext.wikisource.bulkocr.js",
 				"ext.wikisource.bulkocr/BulkOcrWidget.js",
 				"ext.wikisource.bulkocr/BulkOcrFeedbackDialog.js",
-				"ext.wikisource.bulkocr/BulkOcrFeedbackPageLayout.js"
+				"ext.wikisource.bulkocr/BulkOcrFeedbackPageLayout.js",
+				"ext.wikisource.bulkocr/BulkOcrEngineSelectPanel.js"
 			],
 			"styles": [
 				"ext.wikisource.bulkocr/bulkocr.less"
@@ -131,7 +132,14 @@
 				"wikisource-bulkocr-feedback-page-label",
 				"wikisource-bulkocr-feedback-no-results",
 				"wikisource-bulkocr-feedback-safety-banner",
-				"wikisource-bulkocr-ocr-progress"
+				"wikisource-bulkocr-ocr-progress",
+				"wikisource-bulkocr-proceed",
+				"wikisource-ocr-engine",
+				"wikisource-ocr-engine-tesseract",
+				"wikisource-ocr-engine-google",
+				"wikisource-ocr-engine-transkribus",
+				"wikisource-ocr-language-dropdown-label",
+				"wikisource-ocr-model-dropdown-label"
 			]
 		},
 		"ext.wikisource.icons": {
