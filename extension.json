@@ -42,7 +42,8 @@
 			"class": "MediaWiki\\Extension\\Wikisource\\HookHandler\\ArticleViewHeaderHandler",
 			"services": [
 				"MainConfig",
-				"ContentLanguage"
+				"ContentLanguage",
+				"PageProps"
 			]
 		},
 		"EditPageShowEditFormInitial": {

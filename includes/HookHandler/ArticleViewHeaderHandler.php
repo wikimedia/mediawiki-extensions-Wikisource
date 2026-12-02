@@ -8,6 +8,7 @@ use MediaWiki\Language\Language;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Page\Article;
 use MediaWiki\Page\Hook\ArticleViewHeaderHook;
+use MediaWiki\Page\PageProps;
 use MediaWiki\Parser\ParserOutput;
 use MediaWiki\Registration\ExtensionRegistry;
 use OOUI\ButtonWidget;
@@ -23,8 +24,13 @@ class ArticleViewHeaderHandler implements ArticleViewHeaderHook {
 	/**
 	 * @param Config $config
 	 * @param Language $contentLanguage
+	 * @param PageProps $pageProps
 	 */
-	public function __construct( Config $config, Language $contentLanguage ) {
+	public function __construct(
+		Config $config,
+		Language $contentLanguage,
+		private readonly PageProps $pageProps,
+	) {
 		$this->wsExport = new WsExport(
 			$contentLanguage,
 			$config->get( 'WikisourceWsExportUrl' ),
@@ -53,7 +59,7 @@ class ArticleViewHeaderHandler implements ArticleViewHeaderHook {
 		if ( !$article->getTitle()->inNamespaces( $this->allowNamespaces )
 			|| !$article->getTitle()->exists()
 			|| $article->getTitle()->isMainPage()
-			|| $article->getParserOutput()->getPageProperty( 'disambiguation' ) !== null
+			|| $this->pageProps->getProperties( $article->getTitle(), 'disambiguation' )
 		) {
 			return;
 		}
