@@ -55,6 +55,8 @@
 	"wikisource-ocr-onboarding-button": "好的，明白了",
 	"wikisource-ocr-language-dropdown-label": "语言（可选）：",
 	"wikisource-ocr-model-dropdown-label": "文本识别模型",
+	"wikisource-ocr-loading-models": "正在加载模型信息…",
+	"wikisource-ocr-load-languages-error": "无法从OCR工具加载可用语言。请稍后重试。",
 	"wikisource-bulkocr-button": "批量OCR",
 	"wikisource-bulkocr-active-development-warning": "此功能仍在努力开发中，使用时请格外留意。",
 	"wikisource-bulkocr-success-message": "批量OCR识别成功。页面状态已更新为“未校对”。",

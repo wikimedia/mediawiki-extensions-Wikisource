@@ -43,5 +43,7 @@
 	"wikisource-ocr-onboarding-text": "Z optičnim prepoznavanjem znakov (OCR) pretvorite optično prebrane dokumente v besedilo, ki ga je mogoče urejati.",
 	"wikisource-ocr-onboarding-button": "V redu, razumem",
 	"wikisource-ocr-language-dropdown-label": "Jeziki (neobvezno):",
-	"wikisource-ocr-model-dropdown-label": "Model prepoznavanja besedila"
+	"wikisource-ocr-model-dropdown-label": "Model prepoznavanja besedila",
+	"wikisource-ocr-loading-models": "Nalaganje informacij o modelu ...",
+	"wikisource-ocr-load-languages-error": "Ni bilo mogoče naložiti razpoložljivih jezikov iz orodja OCR. Poskusite znova pozneje."
 }

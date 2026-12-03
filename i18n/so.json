@@ -38,6 +38,8 @@
 	"wikisource-ocr-onboarding-button": "Hagaag, waan fahmay",
 	"wikisource-ocr-language-dropdown-label": "Luuqadaha (ikhtiyaari ah):",
 	"wikisource-ocr-model-dropdown-label": "Qaabka aqoonsiga qoraalka",
+	"wikisource-ocr-loading-models": "Soo rarista xogta moodeelka…",
+	"wikisource-ocr-load-languages-error": "Lama soo rari karin luqadaha laga heli karo qalabka OCR. Fadlan mar kale isku day goor dambe.",
 	"wikisource-bulkocr-button": "OCR badan",
 	"wikisource-bulkocr-active-development-warning": "Astaantan waxay ku jirtaa horumar firfircoon waxaana loo baahan yahay in si aad ah taxaddar leh loo isticmaalo.",
 	"wikisource-bulkocr-success-message": "OCR badan si guul leh ayaa loo fuliyay. Xaaladda bogagga waxaa loo cusboonaysiiyay inaysan ahayn kuwo la hubiyay.",

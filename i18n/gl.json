@@ -42,6 +42,8 @@
 	"wikisource-ocr-onboarding-button": "Entendido",
 	"wikisource-ocr-language-dropdown-label": "Linguas (opcional):",
 	"wikisource-ocr-model-dropdown-label": "Modelo de recoñecemento de texto",
+	"wikisource-ocr-loading-models": "Cargando a información do modelo…",
+	"wikisource-ocr-load-languages-error": "Non se puideron cargar as linguas dispoñibles na ferramenta de OCR. Inténtao de novo máis tarde.",
 	"wikisource-bulkocr-button": "OCR masivo",
 	"wikisource-bulkocr-active-development-warning": "Esta funcionalidade está en desenvolvemento e debe usarse extremando a precaución.",
 	"wikisource-bulkocr-success-message": "O OCR masivo executouse correctamente. Os estados da páxina actualizáronse a non revisada.",

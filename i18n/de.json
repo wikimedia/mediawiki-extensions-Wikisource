@@ -39,6 +39,8 @@
 	"wikisource-ocr-onboarding-button": "Okay, verstanden.",
 	"wikisource-ocr-language-dropdown-label": "Sprachen (optional):",
 	"wikisource-ocr-model-dropdown-label": "Texterkennungsmodell",
+	"wikisource-ocr-loading-models": "Modellinformationen werden geladen …",
+	"wikisource-ocr-load-languages-error": "Die verfügbaren Sprachen konnten nicht aus dem OCR-Tool geladen werden. Bitte versuche es später erneut.",
 	"wikisource-bulkocr-button": "Massen-OCR",
 	"wikisource-bulkocr-active-development-warning": "Diese Funktion wird derzeit aktiv entwickelt und sollte mit großer Vorsicht genutzt werden.",
 	"wikisource-bulkocr-success-message": "Massen-OCR erfolgreich ausgeführt. Der Status der Seiten wurde nicht auf Proofread aktualisiert.",
