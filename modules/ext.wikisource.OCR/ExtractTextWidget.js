@@ -134,6 +134,7 @@ ExtractTextWidget.prototype.getConfigContent = function () {
 	} );
 	this.radioSelect.selectItemByData( this.ocrTool.getEngine() );
 
+	// The 'Advanced Options' and 'Help' links go together on one line.
 	this.advancedLink = new OO.ui.ButtonWidget( {
 		label: mw.msg( 'wikisource-ocr-advanced' ),
 		title: mw.msg( 'wikisource-ocr-advanced-title' ),
@@ -144,6 +145,17 @@ ExtractTextWidget.prototype.getConfigContent = function () {
 		classes: [ 'ext-wikisource-ocr-advanced-link' ],
 		target: '_base'
 	} );
+	const helpLink = new OO.ui.ButtonWidget( {
+		label: mw.msg( 'wikisource-ocr-help' ),
+		invisibleLabel: true,
+		href: 'https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Extension:Wikisource/Wikimedia_OCR',
+		icon: 'help',
+		classes: [ 'ext-wikisource-ocr-help-link' ],
+		target: '_base'
+	} );
+	const $externalLinks = $( '<span>' )
+		.addClass( 'ext-wikisource-ocr-external-links' )
+		.append( this.advancedLink.$element, helpLink.$element );
 	const content = new OO.ui.PanelLayout( {
 		padded: false,
 		expanded: false,
@@ -154,7 +166,7 @@ ExtractTextWidget.prototype.getConfigContent = function () {
 		this.radioSelect.$element,
 		this.fieldset.$element,
 		this.moreOptionsFieldset.$element,
-		this.advancedLink.$element
+		$externalLinks
 	);
 
 	return content;

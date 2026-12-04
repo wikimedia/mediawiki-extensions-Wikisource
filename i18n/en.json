@@ -35,6 +35,7 @@
 	"wikisource-ocr-engine-line-model-checkbox-label": "Use line detection model",
 	"wikisource-ocr-advanced": "Advanced Options",
 	"wikisource-ocr-advanced-title": "Open the advanced options form in a new tab",
+	"wikisource-ocr-help": "Learn more about the OCR feature",
 	"wikisource-ocr-onboarding-title": "Transcribe images into text",
 	"wikisource-ocr-onboarding-text": "Turn scanned documents into editable text, using Optical Character Recognition (OCR).",
 	"wikisource-ocr-onboarding-button": "Okay, got it",
