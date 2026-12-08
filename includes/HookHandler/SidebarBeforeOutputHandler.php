@@ -39,10 +39,7 @@ class SidebarBeforeOutputHandler implements SidebarBeforeOutputHook {
 			// Gadget names are case sensitive. See T256392 for a list.
 			$exportGadgets = [ 'ePubDownloadLink', 'WSexport' ];
 			foreach ( $exportGadgets as $exportGadget ) {
-				if ( array_search( $exportGadget, $this->gadgetRepo->getGadgetIds() ) === false ) {
-					continue;
-				}
-				if ( $this->gadgetRepo->getGadget( $exportGadget )->isEnabled( $skin->getUser() ) ) {
+				if ( $this->gadgetRepo->getGadgetById( $exportGadget )?->isEnabled( $skin->getUser() ) ) {
 					return;
 				}
 			}
