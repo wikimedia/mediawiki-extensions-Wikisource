@@ -40,6 +40,8 @@
 	"wikisource-ocr-onboarding-button": "Okay, forstået",
 	"wikisource-ocr-language-dropdown-label": "Sprog (valgfrit):",
 	"wikisource-ocr-model-dropdown-label": "Tekstgenkendelsesmodel",
+	"wikisource-ocr-loading-models": "Indlæser modeloplysninger…",
+	"wikisource-ocr-load-languages-error": "Kunne ikke indlæse tilgængelige sprog fra OCR-værktøjet. Prøv igen senere.",
 	"wikisource-bulkocr-button": "Masse-OCR",
 	"wikisource-bulkocr-active-development-warning": "Denne funktion er under aktiv udvikling og skal bruges med ekstrem forsigtighed.",
 	"wikisource-bulkocr-success-message": "Masse-OCR udført. Sidestatus opdateret til ikke korrekturlæst.",

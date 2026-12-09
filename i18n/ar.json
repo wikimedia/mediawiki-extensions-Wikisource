@@ -42,6 +42,8 @@
 	"wikisource-ocr-onboarding-button": "فهمت",
 	"wikisource-ocr-language-dropdown-label": "اللغات (اختياري):",
 	"wikisource-ocr-model-dropdown-label": "نموذج التعرف على النص",
+	"wikisource-ocr-loading-models": "جارٍ تحميل معلومات الطراز…",
+	"wikisource-ocr-load-languages-error": "تعذر تحميل اللغات المتاحة من أداة التعرف الضوئي على الحروف. يرجى المحاولة مرة أخرى لاحقاً.",
 	"wikisource-bulkocr-button": "التعرف الضوئي على الحروف بالجملة",
 	"wikisource-bulkocr-active-development-warning": "هذه الميزة قيد التطوير النشط ويجب استخدامها بحذر شديد.",
 	"wikisource-bulkocr-success-message": "تم تنفيذ عملية التعرف الضوئي على الحروف (OCR) بنجاح. تم تحديث حالة الصفحة إلى \"غير مُراجعة\".",
