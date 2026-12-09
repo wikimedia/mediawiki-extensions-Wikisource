@@ -51,6 +51,13 @@
 	"wikisource-bulkocr-in-progress": "OCR masivo en curso",
 	"wikisource-bulkocr-fetch-pages-failed": "No se pudieron obtener las páginas no transcritas del índice",
 	"wikisource-bulkocr-fetch-images-failed": "No se pudieron obtener las miniaturas de las imágenes de las páginas del índice",
+	"wikisource-bulkocr-feedback-title": "Revisar los resultados de la OCR",
+	"wikisource-bulkocr-feedback-approve": "Aprobar",
+	"wikisource-bulkocr-feedback-cancel": "Cancelar",
+	"wikisource-bulkocr-feedback-page-label": "Página $1",
+	"wikisource-bulkocr-feedback-no-results": "El OCR no produjo ningún texto para las páginas seleccionadas. El servicio de OCR puede no estar disponible temporalmente. Por favor, vuelva a intentarlo más tarde.",
+	"wikisource-bulkocr-feedback-safety-banner": "Sólo siga con la acción si sabe lo que está haciendo ya que afecta a varias páginas del libro.",
 	"wikisource-bulkocr-ocr-progress": "Progreso del OCR: $1/$2 páginas procesadas",
-	"wikisource-bulkocr-saving-progress": "Guardar resultados de OCR: $1/$2 páginas guardadas"
+	"wikisource-bulkocr-saving-progress": "Guardar resultados de OCR: $1/$2 páginas guardadas",
+	"wikisource-bulkocr-feedback-save-failed": "No se {{PLURAL:$1|pudo guardar una página|pudieron guardar $1 páginas}}. Puede volver a intentarlo o desistir."
 }

@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Candalua"
+			"Candalua",
+			"Vajotwo"
 		]
 	},
 	"wikisource-desc": "Personalixasion de MediaWiki spesìfighe de Wikisource",
@@ -23,8 +24,37 @@
 	"wikisource-download-chooser-pdf": "PDF",
 	"wikisource-download-chooser-pdf-description": "par i schermi grandi e par la stanpa",
 	"wikisource-download-chooser-different-format": "Vuto n'antro formato?",
+	"wikisource-ocr-extract-text": "Trascrivi el testo",
+	"wikisource-ocr-extract-progress": "Drio trascrìvar el testo da l’imàjine…",
+	"wikisource-ocr-extract-cancel": "Anuła",
+	"wikisource-ocr-extract-undo": "Anuła ła trascrision",
+	"wikisource-ocr-extract-close": "Sara sto avizo",
+	"wikisource-ocr-extract-text-title": "Otien el testo OCR de sta imàjine",
+	"wikisource-ocr-error": "Eror del strumento OCR: $1",
+	"wikisource-ocr-no-text": "El strumento OCR no’l ga tornà testo.",
+	"wikisource-ocr-settings-menu": "Canbia łe inpostasion OCR",
 	"wikisource-ocr-engine": "Sièli el to strumento preferìo per trascrìvar el testo",
+	"wikisource-ocr-engine-line-model-checkbox-label": "Dòpara el modeło de riłevamento de łe righe",
 	"wikisource-ocr-advanced": "Opzion avansade",
+	"wikisource-ocr-advanced-title": "Verzi el moduło de opsion avansà inte na scheda nova",
 	"wikisource-ocr-onboarding-title": "Scrivi zò el testo da le imagini",
-	"wikisource-ocr-onboarding-text": "Tira fora un testo modificabile da un documento scanerixà, doparando el Reconosimento Òtego dei Caràteri (OCR)."
+	"wikisource-ocr-onboarding-text": "Tira fora un testo modificabile da un documento scanerixà, doparando el Reconosimento Òtego dei Caràteri (OCR).",
+	"wikisource-ocr-onboarding-button": "Va ben, capìo",
+	"wikisource-ocr-language-dropdown-label": "Łéngue (facołtativo):",
+	"wikisource-ocr-model-dropdown-label": "Modeło de riconosimento del testo",
+	"wikisource-bulkocr-button": "OCR in masa",
+	"wikisource-bulkocr-active-development-warning": "Sta funsionałità ła xe in zvełupo atìo e ła va doparà co estrema prudensa.",
+	"wikisource-bulkocr-success-message": "OCR in masa ezeguìo. I stati de łe pàjine i xe stà ajornà a Mìa revixà.",
+	"wikisource-bulkocr-no-pages-found": "Nissuna pàjina voda catà da ełaborar",
+	"wikisource-bulkocr-in-progress": "OCR in masa in corso",
+	"wikisource-bulkocr-fetch-images-failed": "Inposìbiłe recuperar łe miniature de łe imàjini par łe pàjine de l’ìndize",
+	"wikisource-bulkocr-feedback-title": "Revixa i rizultati OCR",
+	"wikisource-bulkocr-feedback-approve": "Aprova",
+	"wikisource-bulkocr-feedback-cancel": "Anuła",
+	"wikisource-bulkocr-feedback-page-label": "Pàjina $1",
+	"wikisource-bulkocr-feedback-no-results": "L’OCR no’l ga prodoto testo par łe pàjine sełesionà. El servìsio OCR el podarìa èsar tenporaneamente mìa disponìbiłe. Reprova pì vanti.",
+	"wikisource-bulkocr-feedback-safety-banner": "Fa l’asion soło se te sa cossa che te sì drio far, parché ła riguarda pì pàjine del łibro.",
+	"wikisource-bulkocr-ocr-progress": "Avansamento OCR: $1/$2 pàjine ełaborà",
+	"wikisource-bulkocr-saving-progress": "Salvatàjo dei rizultati OCR: $1/$2 pàjine salvà",
+	"wikisource-bulkocr-feedback-save-failed": "No se ga podesto salvar {{PLURAL:$1|na pàjina|$1 pàjine}}. Te połi reprovar o anułar."
 }

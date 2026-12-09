@@ -49,6 +49,13 @@
 	"wikisource-bulkocr-in-progress": "OCR massiu en curs",
 	"wikisource-bulkocr-fetch-pages-failed": "No s'han pogut obtenir les pàgines no transcrites de l'índex",
 	"wikisource-bulkocr-fetch-images-failed": "No s'han pogut obtenir les miniatures de les imatges de les pàgines de l'índex",
+	"wikisource-bulkocr-feedback-title": "Revisa els resultats de l'OCR",
+	"wikisource-bulkocr-feedback-approve": "Aprova",
+	"wikisource-bulkocr-feedback-cancel": "Cancel·la",
+	"wikisource-bulkocr-feedback-page-label": "Pàgina $1",
+	"wikisource-bulkocr-feedback-no-results": "L'OCR no ha produït cap text per a les pàgines seleccionades. El servei OCR pot no estar disponible temporalment. Torneu-ho a provar més tard.",
+	"wikisource-bulkocr-feedback-safety-banner": "Procediu amb l'acció només si sabeu el que esteu fent, ja que afecta diverses pàgines del llibre.",
 	"wikisource-bulkocr-ocr-progress": "Progrés de l'OCR: $1/$2 pàgines processades",
-	"wikisource-bulkocr-saving-progress": "Desant els resultats de l'OCR: $1/$2 pàgines desades"
+	"wikisource-bulkocr-saving-progress": "Desant els resultats de l'OCR: $1/$2 pàgines desades",
+	"wikisource-bulkocr-feedback-save-failed": "No s'ha pogut desar {{PLURAL:$1|una pàgina|$1 pàgines}}. Podeu tornar a provar o cancel·lar."
 }
