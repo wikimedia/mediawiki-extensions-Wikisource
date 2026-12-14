@@ -39,6 +39,8 @@
 	"wikisource-ocr-onboarding-button": "ښه، وپوهېدم",
 	"wikisource-ocr-language-dropdown-label": "ژبې (اختیاري):",
 	"wikisource-ocr-model-dropdown-label": "ليک پېژندنې نمونه",
+	"wikisource-ocr-loading-models": "د رغبېلگې مالومات بارېږي...",
+	"wikisource-ocr-load-languages-error": "د اوسي‌ار کارتوکي څخه شته ژبې نشي بارېدلی. مهرباني وکړئ وروسته بيا هڅه وکړئ.",
 	"wikisource-bulkocr-button": "بولک او‌سي‌ار",
 	"wikisource-bulkocr-active-development-warning": "دا ځانگړنه د کارنده پرمختگ لاندې ده بايد په ډېرې پاملرنې سره وکارول شي.",
 	"wikisource-bulkocr-success-message": "د او‌سي‌ار ډله‌ييزه اجرا په برياليتوب ترسره شوه. د مخ دريځونه د نه لوست‌ارزول‌شوي ته هم‌مهاله شول.",
