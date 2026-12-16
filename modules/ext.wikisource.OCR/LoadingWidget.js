@@ -50,7 +50,7 @@ OO.inheritClass( LoadingWidget, OO.ui.Widget );
 LoadingWidget.prototype.show = function () {
 	this.inProgress = true;
 	const loadingWidget = this;
-	window.setTimeout( function () {
+	window.setTimeout( () => {
 		// Only show the loading widget if it's still needed after half a second.
 		if ( loadingWidget.inProgress ) {
 			loadingWidget.$element.show();

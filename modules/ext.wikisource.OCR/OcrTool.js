@@ -112,10 +112,10 @@ OcrTool.prototype.fetchModelConfig = function () {
 	this.modelConfigPromise = $.ajax( {
 		url: this.toolUrl + '/api/models',
 		dataType: 'json'
-	} ).then( function ( data ) {
+	} ).then( ( data ) => {
 		self.allLangs = data;
 		return data;
-	} ).catch( function () {
+	} ).catch( () => {
 		// Reset promise so a retry can be attempted on next popup open
 		self.modelConfigPromise = null;
 		return $.Deferred().reject().promise();

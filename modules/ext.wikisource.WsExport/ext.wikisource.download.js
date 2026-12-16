@@ -18,7 +18,7 @@
 	OO.ui.getWindowManager().addWindows( [ downloadDialog ] );
 
 	// Show the dialog when clicking the button.
-	downloadButton.on( 'click', function () {
+	downloadButton.on( 'click', () => {
 		OO.ui.getWindowManager().openWindow( downloadDialog );
 	} );
 }() );

@@ -41,18 +41,18 @@ function OnboardingPopup( ocrTool ) {
 	this.popup = popup;
 
 	// Toggle the popup when the dot is clicked.
-	$pulsatingDot.on( 'click', function () {
+	$pulsatingDot.on( 'click', () => {
 		popup.toggle();
 	} );
 	// Close the popup when clicking anywhere outside it or the dot.
-	$( 'html' ).on( 'click', function ( event ) {
+	$( 'html' ).on( 'click', ( event ) => {
 		const $parents = $( event.target ).closest( '.ext-wikisource-ocr-onboarding-popup, .ext-wikisource-ocr-onboarding-dot' );
 		if ( $parents.length === 0 && popup.isVisible() ) {
 			this.ocrTool.setShowOnboarding( false );
 			this.$element.remove();
 			this.popup.$element.remove();
 		}
-	}.bind( this ) );
+	} );
 
 	// Add the dot and popup to this widget.
 	this.$element = $( '<div>' )

@@ -58,7 +58,7 @@ UndoWidget.prototype.show = function () {
 	const that = this;
 	that.$element.show();
 	// Hide it 30 seconds later.
-	window.setTimeout( function () {
+	window.setTimeout( () => {
 		that.$element.slideUp( that.ocrTool.normalSlideSpeed );
 	}, 1000 * 30 );
 };
@@ -67,11 +67,11 @@ UndoWidget.prototype.undo = function ( oldText ) {
 	const that = this;
 	// Momentarily empty the text box, to give visual indication of the text changing.
 	this.$textbox.textSelection( 'setContents', '' );
-	window.setTimeout( function () {
+	window.setTimeout( () => {
 		that.$textbox.textSelection( 'setContents', oldText );
 	}, 100 );
 	// Pause for a moment before hiding the widget.
-	window.setTimeout( function () {
+	window.setTimeout( () => {
 		that.$element.slideUp( that.ocrTool.normalSlideSpeed );
 	}, 500 );
 };

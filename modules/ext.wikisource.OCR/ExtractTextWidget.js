@@ -208,7 +208,7 @@ ExtractTextWidget.prototype.resetAdvancedLink = function () {
 
 ExtractTextWidget.prototype.onClickConfigButton = function () {
 	const popup = this.configButton.popup;
-	const onboardingHandled = this.handleOnboardingDisplay( function () {
+	const onboardingHandled = this.handleOnboardingDisplay( () => {
 		popup.toggle();
 	} );
 	if ( !onboardingHandled ) {
@@ -227,7 +227,7 @@ ExtractTextWidget.prototype.onClickConfigButton = function () {
 
 ExtractTextWidget.prototype.onClickExtractButton = function () {
 	const ocrTool = this.ocrTool;
-	const onboardingHandled = this.handleOnboardingDisplay( function () {
+	const onboardingHandled = this.handleOnboardingDisplay( () => {
 		ocrTool.extractText();
 	} );
 	if ( !onboardingHandled ) {
@@ -324,7 +324,7 @@ ExtractTextWidget.prototype.updateMoreOptionsFields = function () {
 	this.pushPending();
 
 	// Fetch model config (returns cached data if already loaded)
-	this.ocrTool.fetchModelConfig().then( function () {
+	this.ocrTool.fetchModelConfig().then( () => {
 		self.popPending();
 		self.moreOptionsFieldset.clearItems();
 		const options = self.getLanguages( engine );
@@ -357,7 +357,7 @@ ExtractTextWidget.prototype.updateMoreOptionsFields = function () {
 		];
 
 		self.moreOptionsFieldset.addItems( dropdowns );
-	}, function () {
+	}, () => {
 		self.popPending();
 		self.moreOptionsFieldset.clearItems();
 		const errorMessage = new OO.ui.MessageWidget( {

@@ -14,13 +14,13 @@ const extractTextWidget = new ExtractTextWidget(
 if ( mw.proofreadpage && mw.proofreadpage.openseadragon ) {
 	extractTextWidget.setOSDInstance( mw.proofreadpage.openseadragon );
 } else {
-	mw.hook( 'ext.proofreadpage.osd-controller-available' ).add( function () {
+	mw.hook( 'ext.proofreadpage.osd-controller-available' ).add( () => {
 		extractTextWidget.setOSDInstance( mw.proofreadpage.openseadragon );
 	} );
 }
 
 // Add the 'Extract text' button to the WikiEditor toolbar.
-mw.hook( 'wikiEditor.toolbarReady' ).add( function ( $textarea ) {
+mw.hook( 'wikiEditor.toolbarReady' ).add( ( $textarea ) => {
 	$textarea.wikiEditor( 'addToToolbar', {
 		section: 'secondary',
 		group: 'default',
