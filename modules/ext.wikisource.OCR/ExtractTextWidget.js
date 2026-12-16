@@ -293,7 +293,7 @@ ExtractTextWidget.prototype.setLineDetectionModel = function () {
 
 ExtractTextWidget.prototype.setLanguages = function ( items ) {
 	let langs = [];
-	items.forEach( element => {
+	items.forEach( ( element ) => {
 		langs.push( element.data );
 	} );
 	this.updateOcrTool( langs );

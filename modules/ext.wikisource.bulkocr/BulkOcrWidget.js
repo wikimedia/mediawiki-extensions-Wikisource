@@ -112,7 +112,7 @@ class BulkOcrWidget {
 
 		// Start the process
 		this.getUnTranscribedPagesInIndex( title )
-			.then( titlesArray => {
+			.then( ( titlesArray ) => {
 				if ( titlesArray.length === 0 ) {
 					// Close shared notification element when no pages are found
 					this.progressNotificationElement.textContent = mw.msg( 'wikisource-bulkocr-in-progress' );
@@ -126,7 +126,7 @@ class BulkOcrWidget {
 				}
 				this.events.trigger( 'ocr-pages-found', [ title, titlesArray ] );
 			} )
-			.catch( error => {
+			.catch( ( error ) => {
 				console.error( 'Error in bulk OCR process:', error );
 			} );
 	}
@@ -226,7 +226,7 @@ class BulkOcrWidget {
 			mw.config.get( 'wgServer' ) + thumbnail :
 			thumbnail;
 
-		const ocrApiUrl = `${toolUrl}/api?engine=${this.selectedEngine}&image=${encodeURIComponent( imageUrl )}&langs%5B%5D=${this.selectedLanguageKey}`;
+		const ocrApiUrl = `${ toolUrl }/api?engine=${ this.selectedEngine }&image=${ encodeURIComponent( imageUrl ) }&langs%5B%5D=${ this.selectedLanguageKey }`;
 
 		$.ajax( {
 			url: ocrApiUrl,
@@ -239,8 +239,8 @@ class BulkOcrWidget {
 				}
 			},
 			error: ( xhr, status, error ) => {
-				mw.notify( `Failed to process OCR for ${pageTitle}`, { type: 'error' } );
-				console.error( `OCR failed for ${pageTitle}:`, error );
+				mw.notify( `Failed to process OCR for ${ pageTitle }`, { type: 'error' } );
+				console.error( `OCR failed for ${ pageTitle }:`, error );
 				deferred.reject( error );
 			}
 		} );
@@ -268,26 +268,24 @@ class BulkOcrWidget {
 				return;
 			}
 
-			const batchPromises = batch.map( ( [ pageTitle, thumbnail ] ) => {
-				return this.processOcrForPage( pageTitle, thumbnail )
-					.then( ocrText => {
-						processedCount++;
-						// Update the dialog's progress label so it counts up.
-						if ( this.feedbackDialog ) {
-							// Count up the dialog's progress label.
-							this.feedbackDialog.updateProgress( processedCount, totalPages );
-							// Stream this page into the dialog as soon as its OCR is ready.
-							if ( ocrText ) {
-								this.feedbackDialog.addPage( pageTitle, ocrText, thumbnail );
-							}
-						}
-
+			const batchPromises = batch.map( ( [ pageTitle, thumbnail ] ) => this.processOcrForPage( pageTitle, thumbnail )
+				.then( ( ocrText ) => {
+					processedCount++;
+					// Update the dialog's progress label so it counts up.
+					if ( this.feedbackDialog ) {
+						// Count up the dialog's progress label.
+						this.feedbackDialog.updateProgress( processedCount, totalPages );
+						// Stream this page into the dialog as soon as its OCR is ready.
 						if ( ocrText ) {
-							this.ocrDictionary[ pageTitle ] = ocrText;
+							this.feedbackDialog.addPage( pageTitle, ocrText, thumbnail );
 						}
-						return ocrText;
-					} );
-			} );
+					}
+
+					if ( ocrText ) {
+						this.ocrDictionary[ pageTitle ] = ocrText;
+					}
+					return ocrText;
+				} ) );
 
 			$.when.apply( $, batchPromises )
 				.always( () => {
@@ -303,6 +301,7 @@ class BulkOcrWidget {
 
 		return deferred.promise();
 	}
+
 	/**
 	 * Open the feedback dialog early before OCR results are ready so the
 	 * user sees a progress bar while processing runs. See T433174.
