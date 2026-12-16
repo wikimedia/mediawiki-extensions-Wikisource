@@ -44,6 +44,8 @@
 	"wikisource-ocr-onboarding-button": "알겠습니다",
 	"wikisource-ocr-language-dropdown-label": "언어 (선택 사항):",
 	"wikisource-ocr-model-dropdown-label": "텍스트 인식 모델",
+	"wikisource-ocr-loading-models": "모델 정보 불러오는 중…",
+	"wikisource-ocr-load-languages-error": "OCR 도구에서 사용 가능한 언어를 불러올 수 없습니다. 나중에 다시 시도해 주세요.",
 	"wikisource-bulkocr-button": "대량 OCR",
 	"wikisource-bulkocr-active-development-warning": "이 기능은 현재 개발 중이기에 매우 신중하게 사용해야 합니다.",
 	"wikisource-bulkocr-success-message": "대량 OCR 작업이 성공적으로 완료되었습니다. 문서 상태가 '교정 안 됨'으로 업데이트되었습니다.",
