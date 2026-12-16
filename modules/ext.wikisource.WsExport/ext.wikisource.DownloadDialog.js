@@ -24,15 +24,14 @@ DownloadDialog.prototype.getBodyHeight = function () {
 };
 
 DownloadDialog.prototype.initialize = function () {
-	var lang, serverName, url, epubButton, mobiButton, pdfButton,
-		$otherFormatLabel, $otherFormatsLink,
-		ChooserButton = require( './ext.wikisource.ChooserButton.js' );
+	let lang;
+	const ChooserButton = require( './ext.wikisource.ChooserButton.js' );
 	DownloadDialog.super.prototype.initialize.apply( this, arguments );
 
 	// Get the subdomain (language code). This duplicates what's done in PHP in the WsExport class.
 	// It's repeated here to avoid having another JS config variable passed to the frontend.
 	lang = mw.config.get( 'wgContentLanguage' );
-	serverName = mw.config.get( 'wgServerName' );
+	const serverName = mw.config.get( 'wgServerName' );
 	if ( serverName === 'wikisource.org' ) {
 		lang = 'mul';
 	} else if ( serverName.includes( 'en.wikisource.beta' ) ) {
@@ -42,18 +41,18 @@ DownloadDialog.prototype.initialize = function () {
 	}
 
 	// @TODO Use URL() here when it's permitted in MediaWiki.
-	url = this.wsExportUrl +
+	const url = this.wsExportUrl +
 		'?lang=' + lang +
 		'&title=' + encodeURIComponent( mw.config.get( 'wgPageName' ) );
 
-	epubButton = new ChooserButton( { wsExportUrl: this.wsExportUrl, icon: 'laptop-and-mobile', format: 'epub', lang: lang } );
-	mobiButton = new ChooserButton( { wsExportUrl: this.wsExportUrl, icon: 'tablet', format: 'mobi', lang: lang } );
-	pdfButton = new ChooserButton( { wsExportUrl: this.wsExportUrl, icon: 'desktop-and-printer', format: 'pdf', lang: lang } );
+	const epubButton = new ChooserButton( { wsExportUrl: this.wsExportUrl, icon: 'laptop-and-mobile', format: 'epub', lang: lang } );
+	const mobiButton = new ChooserButton( { wsExportUrl: this.wsExportUrl, icon: 'tablet', format: 'mobi', lang: lang } );
+	const pdfButton = new ChooserButton( { wsExportUrl: this.wsExportUrl, icon: 'desktop-and-printer', format: 'pdf', lang: lang } );
 
-	$otherFormatLabel = $( '<span>' )
+	const $otherFormatLabel = $( '<span>' )
 		.addClass( 'ext-wikisource-other-format-label ext-wikisource-subtle-text' )
 		.text( mw.msg( 'wikisource-download-chooser-different-format' ) );
-	$otherFormatsLink = $( '<a>' )
+	const $otherFormatsLink = $( '<a>' )
 		.attr( 'href', url )
 		.attr( 'target', '_blank' )
 		.attr( 'class', 'ext-wikisource-other-format-link' );
@@ -73,7 +72,7 @@ DownloadDialog.prototype.initialize = function () {
 };
 
 DownloadDialog.prototype.getActionProcess = function ( action ) {
-	var dialog = this;
+	const dialog = this;
 	if ( action === 'close' ) {
 		return new OO.ui.Process( function () {
 			dialog.close( { action: action } );

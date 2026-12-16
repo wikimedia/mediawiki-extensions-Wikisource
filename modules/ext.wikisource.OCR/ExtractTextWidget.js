@@ -1,4 +1,4 @@
-var LoadingWidget = require( './LoadingWidget.js' ),
+const LoadingWidget = require( './LoadingWidget.js' ),
 	UndoWidget = require( './UndoWidget.js' ),
 	OnboardingPopup = require( './OnboardingPopup.js' );
 
@@ -13,7 +13,7 @@ function ExtractTextWidget( ocrTool, $textbox ) {
 	this.openseadragonInstance = null;
 	this.$textbox = $textbox;
 
-	var extractButton = new OO.ui.ButtonWidget( {
+	const extractButton = new OO.ui.ButtonWidget( {
 		icon: 'ocr',
 		label: mw.message( 'wikisource-ocr-extract-text' ).text(),
 		title: mw.message( 'wikisource-ocr-extract-text-title' ).text()
@@ -55,7 +55,7 @@ function ExtractTextWidget( ocrTool, $textbox ) {
 		}
 	} } );
 
-	var config = {
+	const config = {
 		classes: [ 'ext-wikisource-ExtractTextWidget' ],
 		items: [ extractButton, this.configButton ]
 	};
@@ -88,7 +88,7 @@ OO.inheritClass( ExtractTextWidget, OO.ui.ButtonGroupWidget );
 OO.mixinClass( ExtractTextWidget, OO.ui.mixin.PendingElement );
 
 ExtractTextWidget.prototype.getConfigContent = function () {
-	let ocrOptions = [
+	const ocrOptions = [
 		new OO.ui.RadioOptionWidget( {
 			data: 'tesseract',
 			label: mw.msg( 'wikisource-ocr-engine-tesseract' )
@@ -124,7 +124,7 @@ ExtractTextWidget.prototype.getConfigContent = function () {
 		classes: [ 'ext-wikisource-ocr-engineradios' ],
 		items: ocrOptions
 	} );
-	var label = new OO.ui.LabelWidget( {
+	const label = new OO.ui.LabelWidget( {
 		classes: [ 'ext-wikisource-ocr-engine-label' ],
 		label: mw.msg( 'wikisource-ocr-engine' ),
 		input: this.radioSelect
@@ -144,7 +144,7 @@ ExtractTextWidget.prototype.getConfigContent = function () {
 		classes: [ 'ext-wikisource-ocr-advanced-link' ],
 		target: '_base'
 	} );
-	var content = new OO.ui.PanelLayout( {
+	const content = new OO.ui.PanelLayout( {
 		padded: false,
 		expanded: false,
 		classes: [ 'ext-wikisource-ocr-config-panel' ]
@@ -207,8 +207,8 @@ ExtractTextWidget.prototype.resetAdvancedLink = function () {
 };
 
 ExtractTextWidget.prototype.onClickConfigButton = function () {
-	var popup = this.configButton.popup;
-	var onboardingHandled = this.handleOnboardingDisplay( function () {
+	const popup = this.configButton.popup;
+	const onboardingHandled = this.handleOnboardingDisplay( function () {
 		popup.toggle();
 	} );
 	if ( !onboardingHandled ) {
@@ -226,8 +226,8 @@ ExtractTextWidget.prototype.onClickConfigButton = function () {
 };
 
 ExtractTextWidget.prototype.onClickExtractButton = function () {
-	var ocrTool = this.ocrTool;
-	var onboardingHandled = this.handleOnboardingDisplay( function () {
+	const ocrTool = this.ocrTool;
+	const onboardingHandled = this.handleOnboardingDisplay( function () {
 		ocrTool.extractText();
 	} );
 	if ( !onboardingHandled ) {
@@ -292,7 +292,7 @@ ExtractTextWidget.prototype.setLineDetectionModel = function () {
 };
 
 ExtractTextWidget.prototype.setLanguages = function ( items ) {
-	let langs = [];
+	const langs = [];
 	items.forEach( ( element ) => {
 		langs.push( element.data );
 	} );
@@ -309,12 +309,12 @@ ExtractTextWidget.prototype.updateOcrTool = function ( item ) {
 };
 
 ExtractTextWidget.prototype.updateMoreOptionsFields = function () {
-	let self = this;
-	let engine = this.ocrTool.getEngine();
+	const self = this;
+	const engine = this.ocrTool.getEngine();
 	this.moreOptionsFieldset.clearItems();
 
 	// Show loading message while fetching model config
-	let loadingLabel = new OO.ui.LabelWidget( {
+	const loadingLabel = new OO.ui.LabelWidget( {
 		label: mw.msg( 'wikisource-ocr-loading-models' )
 	} );
 	this.moreOptionsFieldset.addItems( [
@@ -327,9 +327,9 @@ ExtractTextWidget.prototype.updateMoreOptionsFields = function () {
 	this.ocrTool.fetchModelConfig().then( function () {
 		self.popPending();
 		self.moreOptionsFieldset.clearItems();
-		let options = self.getLanguages( engine );
-		let fieldLabel = self.setLanguageDropdownLabel( engine );
-		let selectedLanguages = self.sortSelectedLangs( engine );
+		const options = self.getLanguages( engine );
+		const fieldLabel = self.setLanguageDropdownLabel( engine );
+		const selectedLanguages = self.sortSelectedLangs( engine );
 
 		if ( engine !== 'transkribus' ) {
 			self.languageDropdown = new OO.ui.MenuTagMultiselectWidget( {
@@ -347,12 +347,12 @@ ExtractTextWidget.prototype.updateMoreOptionsFields = function () {
 				change: 'setModel'
 			} );
 			if ( selectedLanguages[ 0 ] !== undefined ) {
-				let value = selectedLanguages[ 0 ].data;
+				const value = selectedLanguages[ 0 ].data;
 				self.languageDropdown.setValue( value );
 			}
 		}
 
-		let dropdowns = [
+		const dropdowns = [
 			new OO.ui.FieldLayout( self.languageDropdown, { label: fieldLabel, align: 'inline' } )
 		];
 
@@ -360,7 +360,7 @@ ExtractTextWidget.prototype.updateMoreOptionsFields = function () {
 	}, function () {
 		self.popPending();
 		self.moreOptionsFieldset.clearItems();
-		let errorMessage = new OO.ui.MessageWidget( {
+		const errorMessage = new OO.ui.MessageWidget( {
 			type: 'error',
 			inline: true,
 			label: mw.msg( 'wikisource-ocr-load-languages-error' )
@@ -380,13 +380,13 @@ ExtractTextWidget.prototype.setLanguageDropdownLabel = function ( engine ) {
 };
 
 ExtractTextWidget.prototype.getLanguages = function ( engine ) {
-	let items = [];
-	let engineLanguages = this.ocrTool.allLangs && this.ocrTool.allLangs[ engine ];
+	const items = [];
+	const engineLanguages = this.ocrTool.allLangs && this.ocrTool.allLangs[ engine ];
 	if ( !engineLanguages ) {
 		return items;
 	}
-	for ( let key in engineLanguages ) {
-		let data = engineLanguages[ key ];
+	for ( const key in engineLanguages ) {
+		const data = engineLanguages[ key ];
 		items.push( {
 			data: key,
 			label: data
@@ -396,14 +396,14 @@ ExtractTextWidget.prototype.getLanguages = function ( engine ) {
 };
 
 ExtractTextWidget.prototype.sortSelectedLangs = function ( engine ) {
-	let selectedLangs = this.ocrTool.getLangs();
-	let langs = [];
-	let engineLanguages = this.ocrTool.allLangs && this.ocrTool.allLangs[ engine ];
+	const selectedLangs = this.ocrTool.getLangs();
+	const langs = [];
+	const engineLanguages = this.ocrTool.allLangs && this.ocrTool.allLangs[ engine ];
 	if ( !engineLanguages ) {
 		return langs;
 	}
-	for ( let langIndex in selectedLangs ) {
-		for ( let key in engineLanguages ) {
+	for ( const langIndex in selectedLangs ) {
+		for ( const key in engineLanguages ) {
 			if ( key === selectedLangs[ langIndex ] ) {
 				langs.push( {
 					data: key,

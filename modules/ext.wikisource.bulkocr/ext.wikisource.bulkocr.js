@@ -1,4 +1,4 @@
-var BulkOcrWidget = require( './BulkOcrWidget.js' );
+const BulkOcrWidget = require( './BulkOcrWidget.js' );
 
 function InitBulkOcr() {
 	// Find all pagelist containers

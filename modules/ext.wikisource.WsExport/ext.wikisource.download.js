@@ -1,19 +1,18 @@
 ( function () {
 	// Infuse the button.
-	var downloadButton, DownloadDialog, downloadDialog,
-		downloadButtonElement = document.querySelector( '.ext-wikisource-download-button' );
+	const downloadButtonElement = document.querySelector( '.ext-wikisource-download-button' );
 	if ( !downloadButtonElement ) {
 		return;
 	}
-	downloadButton = OO.ui.infuse( downloadButtonElement );
+	const downloadButton = OO.ui.infuse( downloadButtonElement );
 
 	// Remove non-JS target link.
 	downloadButton.setHref( null );
 	downloadButton.setTitle( null );
 
 	// Create dialog window.
-	DownloadDialog = require( './ext.wikisource.DownloadDialog.js' );
-	downloadDialog = new DownloadDialog( {
+	const DownloadDialog = require( './ext.wikisource.DownloadDialog.js' );
+	const downloadDialog = new DownloadDialog( {
 		wsExportUrl: downloadButton.getData().wsExportUrl
 	} );
 	OO.ui.getWindowManager().addWindows( [ downloadDialog ] );

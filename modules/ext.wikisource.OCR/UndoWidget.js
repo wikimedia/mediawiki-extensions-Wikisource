@@ -5,7 +5,7 @@
  * @param {jQuery} $textbox The main text box.
  */
 function UndoWidget( ocrTool, $textbox ) {
-	var config = {
+	const config = {
 		classes: [ 'ext-wikisource-TextBoxWidget ext-wikisource-UndoWidget' ],
 		framed: true
 	};
@@ -13,13 +13,13 @@ function UndoWidget( ocrTool, $textbox ) {
 	this.ocrTool = ocrTool;
 
 	// UI elements.
-	var undoButton = new OO.ui.ButtonWidget( {
+	const undoButton = new OO.ui.ButtonWidget( {
 		label: mw.message( 'wikisource-ocr-extract-undo' ).text(),
 		framed: false,
 		flags: [ 'progressive' ],
 		icon: 'undo'
 	} );
-	var closeButton = new OO.ui.ButtonWidget( {
+	const closeButton = new OO.ui.ButtonWidget( {
 		icon: 'close',
 		framed: false,
 		invisibleLabel: true,
@@ -44,7 +44,7 @@ function UndoWidget( ocrTool, $textbox ) {
 			ocrTool.undo();
 		}
 	} );
-	var that = this;
+	const that = this;
 	closeButton.connect( this, {
 		click: function () {
 			that.$element.slideUp( that.ocrTool.normalSlideSpeed );
@@ -55,7 +55,7 @@ function UndoWidget( ocrTool, $textbox ) {
 OO.inheritClass( UndoWidget, OO.ui.Widget );
 
 UndoWidget.prototype.show = function () {
-	var that = this;
+	const that = this;
 	that.$element.show();
 	// Hide it 30 seconds later.
 	window.setTimeout( function () {
@@ -64,7 +64,7 @@ UndoWidget.prototype.show = function () {
 };
 
 UndoWidget.prototype.undo = function ( oldText ) {
-	var that = this;
+	const that = this;
 	// Momentarily empty the text box, to give visual indication of the text changing.
 	this.$textbox.textSelection( 'setContents', '' );
 	window.setTimeout( function () {

@@ -1,4 +1,4 @@
-var OcrTool = require( './OcrTool.js' ),
+const OcrTool = require( './OcrTool.js' ),
 	ExtractTextWidget = require( './ExtractTextWidget.js' ),
 	toolUrl = mw.config.get( 'WikisourceOcrUrl' ),
 	$prpImage = $( '.prp-page-image' ),
@@ -8,7 +8,7 @@ if ( $prpImage.find( 'img' ).length === 0 ) {
 	return;
 }
 
-var extractTextWidget = new ExtractTextWidget(
+const extractTextWidget = new ExtractTextWidget(
 	new OcrTool( toolUrl, $prpImage.find( 'img' )[ 0 ].src ), $wpTextbox1 );
 
 if ( mw.proofreadpage && mw.proofreadpage.openseadragon ) {

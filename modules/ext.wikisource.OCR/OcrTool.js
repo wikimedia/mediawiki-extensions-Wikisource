@@ -1,4 +1,4 @@
-var mwLocalStorage = require( 'mediawiki.storage' ).local;
+const mwLocalStorage = require( 'mediawiki.storage' ).local;
 
 /**
  * This is the central model for the OCR process.
@@ -53,7 +53,7 @@ OO.mixinClass( OcrTool, OO.EventEmitter );
 OcrTool.static.normalSlideSpeed = 600;
 
 OcrTool.prototype.saveConfig = function () {
-	var stringifiedConfig = JSON.stringify( {
+	const stringifiedConfig = JSON.stringify( {
 		engine: this.engine,
 		langs: this.langs,
 		showOnboarding: this.showOnboarding
@@ -68,7 +68,7 @@ OcrTool.prototype.saveConfig = function () {
 };
 
 OcrTool.prototype.loadConfig = function () {
-	var config = JSON.parse( mw.user.options.get( 'wikisource-ocr' ) );
+	let config = JSON.parse( mw.user.options.get( 'wikisource-ocr' ) );
 	if ( config === null ) {
 		// Legacy config
 		config = JSON.parse( mwLocalStorage.get( 'wikisource-ocr' ) ) || {};
@@ -96,7 +96,7 @@ OcrTool.prototype.loadConfig = function () {
  * @return {jQuery.Promise} Promise resolving to the models data object
  */
 OcrTool.prototype.fetchModelConfig = function () {
-	var self = this;
+	const self = this;
 
 	// Return cached data if already fetched
 	if ( this.allLangs !== null ) {
@@ -174,7 +174,7 @@ OcrTool.prototype.setShowOnboarding = function ( showOnboarding ) {
  * @return {string} Full URL to the tool.
  */
 OcrTool.prototype.getUrl = function ( imageUrl, api ) {
-	var endpoint = api ? '/api.php' : '/';
+	const endpoint = api ? '/api.php' : '/';
 
 	if ( !imageUrl ) {
 		if ( this.openseadragonInstance ) {
@@ -219,9 +219,9 @@ OcrTool.prototype.undo = function () {
 OcrTool.prototype.extractText = function () {
 	this.hasBeenCancelled = false;
 	this.emit( this.events.textExtractStart );
-	var ocrTool = this;
+	const ocrTool = this;
 	// Success handler
-	var handleTextExtracted = function ( result ) {
+	const handleTextExtracted = function ( result ) {
 		if ( ocrTool.hasBeenCancelled ) {
 			// If the user has clicked 'cancel', ignore the result.
 			return;
@@ -229,7 +229,7 @@ OcrTool.prototype.extractText = function () {
 		ocrTool.emit( ocrTool.events.textExtracted, result );
 	};
 	// Error handler
-	var handleError = function ( errorInfo ) {
+	const handleError = function ( errorInfo ) {
 		if ( ocrTool.hasBeenCancelled ) {
 			return;
 		}
@@ -265,8 +265,8 @@ OcrTool.prototype.setLineId = function ( unset ) {
 		if ( unset ) {
 			this.lineId = null;
 		} else {
-			let transkribusModels = mw.config.get( 'WikisourceTranskribusModels' );
-			let modelkey = mw.config.get( 'wgDBname' );
+			const transkribusModels = mw.config.get( 'WikisourceTranskribusModels' );
+			const modelkey = mw.config.get( 'wgDBname' );
 			if ( transkribusModels[ modelkey ] && transkribusModels[ modelkey ].line ) {
 				this.lineId = transkribusModels[ modelkey ].line;
 			}

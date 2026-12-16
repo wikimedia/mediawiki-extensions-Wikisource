@@ -5,7 +5,7 @@
  * @param {jQuery} $textbox The main text box.
  */
 function LoadingWidget( ocrTool, $textbox ) {
-	var config = {
+	const config = {
 		classes: [ 'ext-wikisource-TextBoxWidget' ],
 		framed: true
 	};
@@ -14,12 +14,12 @@ function LoadingWidget( ocrTool, $textbox ) {
 	this.ocrTool = ocrTool;
 
 	// UI elements.
-	var cancelButton = new OO.ui.ButtonWidget( {
+	const cancelButton = new OO.ui.ButtonWidget( {
 		label: mw.message( 'wikisource-ocr-extract-cancel' ).text(),
 		framed: false,
 		flags: [ 'progressive' ]
 	} );
-	var progressLabel = new OO.ui.LabelWidget( {
+	const progressLabel = new OO.ui.LabelWidget( {
 		label: mw.message( 'wikisource-ocr-extract-progress' ).text(),
 		input: cancelButton
 	} );
@@ -49,7 +49,7 @@ OO.inheritClass( LoadingWidget, OO.ui.Widget );
 
 LoadingWidget.prototype.show = function () {
 	this.inProgress = true;
-	var loadingWidget = this;
+	const loadingWidget = this;
 	window.setTimeout( function () {
 		// Only show the loading widget if it's still needed after half a second.
 		if ( loadingWidget.inProgress ) {
