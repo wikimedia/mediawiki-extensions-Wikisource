@@ -276,10 +276,10 @@ OcrTool.prototype.setLineId = function ( unset ) {
 
 OcrTool.prototype.preloadNextPage = function () {
 	// TODO Can we do this reliably for more than one page?
-	const nextImageEl = $( 'link[title="prp-next-image"]' );
-	if ( nextImageEl.length ) {
+	const $nextImageEl = $( 'link[title="prp-next-image"]' );
+	if ( $nextImageEl.length ) {
 		// Ignore any error
-		$.get( this.getUrl( nextImageEl.get( 0 ).href, true ) );
+		$.get( this.getUrl( $nextImageEl.get( 0 ).href, true ) );
 	}
 };
 

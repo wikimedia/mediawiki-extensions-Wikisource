@@ -47,7 +47,7 @@ class BulkOcrWidget {
 		this.progressNotificationId = null;
 
 		// Set up event emitter
-		this.events = $( {} );
+		this.$events = $( {} );
 	}
 
 	/**
@@ -69,36 +69,36 @@ class BulkOcrWidget {
 		this.ocrDictionary = {};
 
 		// Reset event handlers
-		this.events.off( 'ocr-pages-found ocr-images-loaded ocr-complete update-pages-complete' );
+		this.$events.off( 'ocr-pages-found ocr-images-loaded ocr-complete update-pages-complete' );
 
 		// Handle when untranscribed pages are found
 		// Open the dialog immediately with a progress bar show working is happening
-		this.events.on( 'ocr-pages-found', ( e, indexTitle, titlesArray ) => {
+		this.$events.on( 'ocr-pages-found', ( e, indexTitle, titlesArray ) => {
 			this.openFeedbackDialog( titlesArray.length );
 			this.getImagesForPages( titlesArray );
 		} );
 
 		// Handle when images are loaded
 		// Keep a reference so the feedback dialog can show images alongside OCR text.
-		this.events.on( 'ocr-images-loaded', ( e, pageImageMap ) => {
+		this.$events.on( 'ocr-images-loaded', ( e, pageImageMap ) => {
 			this.pageImageMap = pageImageMap;
 			// Process OCR in batches of 10
 			this.processBatchedOcr( pageImageMap, 10 )
 				.then( () => {
-					this.events.trigger( 'ocr-complete' );
+					this.$events.trigger( 'ocr-complete' );
 				} );
 		} );
 
 		// Handle when OCR processing is complete
 		// Pages have already streamed in finish up (hide progress, enable Approve).
-		this.events.on( 'ocr-complete', () => {
+		this.$events.on( 'ocr-complete', () => {
 			if ( this.feedbackDialog ) {
 				this.feedbackDialog.finishProcessing();
 			}
 		} );
 
 		// Handle when page updates are complete
-		this.events.on( 'update-pages-complete', () => {
+		this.$events.on( 'update-pages-complete', () => {
 			this.progressNotificationElement.textContent = mw.msg( 'wikisource-bulkocr-success-message' );
 
 			this.progressNotificationId = mw.notify( $( this.progressNotificationElement ), {
@@ -124,7 +124,7 @@ class BulkOcrWidget {
 					mw.notify( mw.msg( 'wikisource-bulkocr-no-pages-found' ), { type: 'error' } );
 					return;
 				}
-				this.events.trigger( 'ocr-pages-found', [ title, titlesArray ] );
+				this.$events.trigger( 'ocr-pages-found', [ title, titlesArray ] );
 			} )
 			.catch( ( error ) => {
 				console.error( 'Error in bulk OCR process:', error );
@@ -177,7 +177,7 @@ class BulkOcrWidget {
 
 			// All batches are done so pass the images to OCR.
 			if ( batch.length === 0 ) {
-				this.events.trigger( 'ocr-images-loaded', [ pageImageMap ] );
+				this.$events.trigger( 'ocr-images-loaded', [ pageImageMap ] );
 				return;
 			}
 
@@ -356,7 +356,7 @@ class BulkOcrWidget {
 				if ( failedPages.length > 0 ) {
 					deferred.reject( failedPages );
 				} else {
-					this.events.trigger( 'update-pages-complete' );
+					this.$events.trigger( 'update-pages-complete' );
 					deferred.resolve();
 				}
 				return;

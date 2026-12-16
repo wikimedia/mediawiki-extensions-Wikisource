@@ -56,7 +56,7 @@ DownloadDialog.prototype.initialize = function () {
 		.attr( 'href', url )
 		.attr( 'target', '_blank' )
 		.attr( 'class', 'ext-wikisource-other-format-link' );
-	$otherFormatsLink.append( $( '<span class="ext-wikisource-left-space">' ) );
+	$otherFormatsLink.append( $( '<span>' ).addClass( 'ext-wikisource-left-space' ) );
 	$otherFormatsLink.append( $otherFormatLabel );
 
 	this.content = new OO.ui.PanelLayout( { padded: false, expanded: false } );
