@@ -53,5 +53,6 @@
 	"wikisource-bulkocr-in-progress": "OCR massivo in corso",
 	"wikisource-bulkocr-fetch-images-failed": "Impossibile recuperare le miniature delle immagini per le pagine nell'Indice",
 	"wikisource-bulkocr-ocr-progress": "Avanzamento OCR: elaborate $1 pagine di $2",
-	"wikisource-bulkocr-saving-progress": "Salvataggio dei risultati OCR: $1 pagine salvate su $2"
+	"wikisource-bulkocr-saving-progress": "Salvataggio dei risultati OCR: $1 pagine salvate su $2",
+	"wikisource-bulkocr-proceed": "Procedi"
 }
