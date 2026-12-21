@@ -37,6 +37,7 @@
 	"wikisource-ocr-engine-line-model-checkbox-label": "Usar o modelo de detección de liñas",
 	"wikisource-ocr-advanced": "Opcións avanzadas",
 	"wikisource-ocr-advanced-title": "Abrir o formulario de opcións avanzadas nunha nova lapela",
+	"wikisource-ocr-help": "Máis información sobre a función de OCR",
 	"wikisource-ocr-onboarding-title": "Transcribir imaxes a texto",
 	"wikisource-ocr-onboarding-text": "Converter documentos escaneados en texto editable usando o recoñecemento óptico de caracteres (OCR).",
 	"wikisource-ocr-onboarding-button": "Entendido",

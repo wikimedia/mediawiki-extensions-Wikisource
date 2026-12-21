@@ -35,6 +35,7 @@
 	"wikisource-ocr-engine-line-model-checkbox-label": "Brug linjedetekteringsmodel",
 	"wikisource-ocr-advanced": "Avancerede indstillinger",
 	"wikisource-ocr-advanced-title": "Åbn formularen med avancerede indstillinger i en ny fane",
+	"wikisource-ocr-help": "Få mere at vide om OCR-funktionen",
 	"wikisource-ocr-onboarding-title": "Transskriber billeder til tekst",
 	"wikisource-ocr-onboarding-text": "Omdan scannede dokumenter til redigerbar tekst ved hjælp af optisk tegngenkendelse (OCR).",
 	"wikisource-ocr-onboarding-button": "Okay, forstået",
